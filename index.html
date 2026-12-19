@@ -304,6 +304,36 @@ article:hover .shot img{transform:scale(1.03)}
  .hero-side p{font-size:20px}
 }
 @media(max-width:380px){.brand{font-size:16px}.nav{gap:0 16px}.nav a{font-size:20px}.hero-side p{font-size:19px}}
+/* correcao movel da secao preta, 19/12/2026: aviso sem invadir o verbo,
+   palavra inteira sem filete atravessando, indice sem sobrepor o painel,
+   tracos em duas fileiras de tres e altura presa sem vazio morto */
+@media(max-width:640px){
+ .js .verbs.live .verbs-in{height:100svh;height:100dvh;padding-top:20px;padding-bottom:16px}
+ .verbs .rh{flex-direction:column;align-items:flex-start;gap:3px;padding-bottom:12px}
+ .verbs .rh b{font-size:19px;line-height:1.2}
+ .js .verbs.live .rh span{font-size:14px;letter-spacing:-.01em;line-height:1.3;text-align:left}
+ .js .verbs.live .vpane .word{align-self:center;padding:10px 0 16px 3px;font-size:min(clamp(56px,19vw,88px),calc(var(--fit)*1.12))}
+ .js .verbs.live .vpane::before{font-size:46px;top:6px;right:8px;-webkit-text-stroke:1.5px #2e2e2a}
+ .js .verbs.live .vpane-b{padding-top:18px;gap:10px}
+ .js .verbs.live .area-name{font-size:21px;line-height:1.25}
+ .js .verbs.live .vpane-b>p:nth-child(2){font-size:17px;line-height:1.42}
+ .js .verbs.live .names{gap:0 22px}
+ .js .verbs.live .names a{font-size:19px;padding:8px 0}
+ .js .verbs.live .ticks-bar{grid-template-columns:repeat(3,1fr);gap:2px 16px;margin-top:16px}
+ .tick{min-height:54px;padding:8px 2px 6px}
+ .tick span{font-size:16px;margin-bottom:7px;white-space:nowrap}
+ .tick i{height:6px}
+}
+@media(max-width:380px){.js .verbs.live .vpane:nth-child(n)::before{content:none}
+ .js .verbs.live .area-name{font-size:19px}
+ .js .verbs.live .vpane-b>p:nth-child(2){font-size:15px;line-height:1.36}
+ .js .verbs.live .names a{font-size:17px;padding:6px 0}}
+@media(max-width:640px) and (max-height:700px){
+ .js .verbs.live .vpane .word{font-size:min(clamp(46px,14.5vw,64px),var(--fit));padding:4px 0 8px}
+ .js .verbs.live .vpane-b>p:nth-child(2){font-size:16px;line-height:1.38}
+ .js .verbs.live .names a{font-size:18px;padding:6px 0}
+ .tick{min-height:50px}
+}
 </style>
 </head>
 <body>

@@ -257,14 +257,16 @@ article:hover .shot img{transform:scale(1.03)}
 .person .links a:hover{color:var(--red);border-color:var(--red-bright)}
 #participar-word{font-size:min(clamp(64px,13vw,190px),calc((min(100vw,1280px) - 2*var(--pad))/6.4));margin:34px 0 30px}
 .js .verbs.live .stage{cursor:pointer}
-.js .verbs.live .ticks-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
-.tick{font:inherit;background:none;border:0;padding:6px 0 2px;margin:0;cursor:pointer;text-align:left;color:var(--dgray);display:block;width:100%}
-.tick span{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;transition:color .3s}
-.tick i{display:block;height:6px;background:var(--drule);transition:background-color .3s}
-.tick:hover span{color:#f4f4ef}.tick:hover i{background:#6a6a64}
-.tick.on span{color:#f4f4ef}.tick.on i{background:var(--red-bright)}
-.tick:focus-visible{outline:3px solid var(--red-bright);outline-offset:3px}
-@media(max-width:640px){.tick span{font-size:12px}.js .verbs.live .ticks-bar{gap:6px}}
+.js .verbs.live .verbs-in{padding-bottom:54px}
+.js .verbs.live .ticks-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px;position:relative;z-index:5}
+.tick{font:inherit;background:transparent;border:0;padding:14px 4px 10px;margin:0;cursor:pointer;text-align:left;color:#c9c9c2;display:block;width:100%;min-height:72px;position:relative;z-index:6}
+.tick span{display:block;font-size:18px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;color:#c9c9c2;transition:color .3s}
+.tick i{display:block;height:8px;background:#4a4a45;transition:background-color .3s}
+.tick:hover span,.tick:focus-visible span{color:#fff;text-decoration:underline;text-decoration-color:var(--red-bright);text-decoration-thickness:3px;text-underline-offset:5px}
+.tick:hover i{background:#77776f}
+.tick.on span{color:#fff}.tick.on i{background:var(--red-bright)}
+.tick:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:640px){.js .verbs.live .verbs-in{padding-bottom:42px}.tick{min-height:64px;padding:10px 2px 8px}.tick span{font-size:13px;margin-bottom:8px}.js .verbs.live .ticks-bar{gap:6px}}
 @media(max-width:640px){.rh{flex-wrap:wrap}.rh span{white-space:normal}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--rule);padding-left:0}.count{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.shot img,.person .ph img{transition:none}article:hover .shot img,.person:hover .ph img{transform:none}.progress{display:none}}
 </style>
@@ -533,6 +535,7 @@ if(sec&&!rm){
   setPane(Math.floor(p*6));
  }
  function goTo(n){
+  setPane(n);
   var span=sec.offsetHeight-window.innerHeight;
   var y=sec.offsetTop+span*(n/6)+2;
   window.scrollTo({top:y,behavior:'smooth'});

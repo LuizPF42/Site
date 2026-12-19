@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbfbf9">
-<title>Liga Brasileira de Softwares Acadêmicos Abertos</title>
-<meta name="description" content="Liga Brasileira de Softwares Acadêmicos Abertos, reunindo iniciativas com autoria, licença e endereço de uso, sem fundir identidades.">
+<title>Liga Brasileira de Softwares Acadêmicos Abertos e Soberanos</title>
+<meta name="description" content="Liga Brasileira de Softwares Acadêmicos Abertos e Soberanos, reunindo iniciativas com autoria, licença e endereço de uso, sem fundir identidades.">
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;&gt;&lt;rect width=&quot;64&quot; height=&quot;64&quot; fill=&quot;%23fbfbf9&quot;/&gt;&lt;text x=&quot;6&quot; y=&quot;44&quot; font-family=&quot;sans-serif&quot; font-size=&quot;34&quot; font-weight=&quot;700&quot; fill=&quot;%23111110&quot;&gt;liga&lt;/text&gt;&lt;circle cx=&quot;56&quot; cy=&quot;42&quot; r=&quot;5&quot; fill=&quot;%23d12a19&quot;/&gt;&lt;/svg&gt;">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -226,7 +226,7 @@ footer{border-top:3px solid var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:56px}
 .stat{padding:22px 18px 18px 0}.stat+.stat{border-left:1px solid var(--rule);padding-left:22px}
 .stat b{display:block;font-size:clamp(44px,6vw,76px);line-height:.95;font-weight:700;letter-spacing:-.04em}
-.stat b i{color:var(--red-bright);font-style:normal}.stat>span{color:var(--gray);font-size:17px}.stat b span{font:inherit;color:inherit}.mark{height:72px}.mark img{height:100%;width:auto;max-width:180px;object-fit:contain}
+.stat b i{color:var(--red-bright);font-style:normal}.stat>span{color:#2b2b28;font-size:25px;line-height:1.35;font-weight:500;display:block;margin-top:10px}.stat b span{font:inherit;color:inherit}.mark{height:72px}.mark img{height:100%;width:auto;max-width:180px;object-fit:contain}
 .tools-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 8px}
 .chip{font:inherit;font-size:17px;font-weight:600;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;min-height:44px;cursor:pointer;transition:background-color .2s,color .2s}
 .chip:hover{color:var(--red)}.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -271,37 +271,46 @@ article:hover .shot img{transform:scale(1.03)}
 .tick.on span{color:#fff}.tick.on i{background:var(--red-bright)}
 .tick:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:640px){.js .verbs.live .verbs-in{padding-bottom:42px}.tick{min-height:64px;padding:10px 2px 8px}.tick span{font-size:13px;margin-bottom:8px}.js .verbs.live .ticks-bar{gap:6px}}
-@media(max-width:640px){.rh{flex-wrap:wrap}.rh span{white-space:normal}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--rule);padding-left:0}.count{margin-left:0}}
+@media(max-width:640px){.rh{flex-wrap:wrap}.rh span{white-space:normal}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--rule);padding-left:0}.count{margin-left:0}.stat>span{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.shot img,.person .ph img{transition:none}article:hover .shot img,.person:hover .ph img{transform:none}.progress{display:none}}
 /* navegação do topo em fonte dobrada, pedido de 19/12/2026 */
 .top .w{flex-wrap:wrap;gap:2px 24px;min-height:0;padding-top:16px;padding-bottom:12px}
-.brand{flex:1 1 100%;margin-right:0;padding:6px 0 2px}
+.brand{flex:1 1 100%;margin-right:0;padding:6px 0 2px;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
 .nav{flex:1 1 100%;flex-wrap:wrap;gap:2px 6px}
 .nav a{font-size:34px;line-height:1.15;font-weight:600;color:var(--ink);padding:8px 14px 8px 0;min-height:56px}
 .nav a:hover{color:var(--red)}
 .nav a:focus-visible{outline:3px solid var(--red-bright);outline-offset:3px}
-@media(max-width:820px){.nav a:not(.keep){display:inline-flex}.brand{max-width:none}.nav a{font-size:32px;padding:8px 12px 8px 0;min-height:54px}}
+@media(max-width:820px){.nav a:not(.keep){display:inline-flex}.brand{max-width:none;font-size:24px}.nav a{font-size:32px;padding:8px 12px 8px 0;min-height:54px}}
 @media(max-width:380px){.nav a{font-size:32px;padding:8px 10px 8px 0}}
+/* abertura equilibrada, texto ao lado da palavra grande, pedido de 19/12/2026 */
+.hero-top{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px 64px;align-items:end}
+.hero-top h1{font-size:min(clamp(120px,20vw,292px),calc((min(100vw,1280px) - 2*var(--pad))/3.9));margin-bottom:0}
+.hero-side{padding-bottom:.35em}
+.hero-side p{font-size:clamp(25px,2.15vw,31px);line-height:1.38;font-weight:500;letter-spacing:-.01em}
+.hero-side p+p{margin-top:24px;color:#2b2b28}
+.hero-b{margin-top:44px}
+@media(max-width:900px){.hero-top{grid-template-columns:1fr;gap:28px}.hero-top h1{font-size:min(clamp(120px,26vw,340px),calc((min(100vw,1280px) - 2*var(--pad))/3.1))}.hero-side{padding-bottom:0}.hero-side p{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="w">
-<a class="brand" href="#topo">Liga Brasileira de Softwares Acadêmicos Abertos<span class="dot">.</span></a>
+<a class="brand" href="#topo">Liga Brasileira de Softwares Acadêmicos Abertos e Soberanos<span class="dot">.</span></a>
 <nav class="nav" aria-label="Seções do site">
 <a href="#areas">áreas</a><a class="keep" href="#ferramentas">ferramentas</a><a href="#autores">autores</a><a href="#frentes">frentes</a><a class="keep" href="#participar">participar</a>
 </nav></div></header>
 <main id="conteudo">
 <section class="w hero" id="topo">
-<div class="rh"><span>desde 2026</span></div>
+<div class="hero-top">
 <h1 class="big" id="h1" aria-label="liga"><span class="ch"><span style="--i:0">l</span></span><span class="ch"><span style="--i:1">i</span></span><span class="ch"><span style="--i:2">g</span></span><span class="ch"><span style="--i:3">a</span></span><span class="ch dot"><span style="--i:4">.</span></span></h1>
-<div class="hero-b">
-<p class="lede" data-reveal>Pesquisadores brasileiros estão desenvolvendo, muitas vezes sozinhos e pagando as próprias assinaturas, os instrumentos computacionais que a pesquisa do país usa todos os dias.</p>
-<div data-reveal>
+<div class="hero-side" data-reveal>
 <p>A Liga reúne essas iniciativas em uma página comum, com autoria nomeada, licença declarada e endereço de uso, preservando a identidade e a autonomia de cada projeto e de cada pesquisador envolvido.</p>
 <p>O trabalho coletivo aparece na divulgação das ferramentas, na interoperabilidade entre elas, no compartilhamento de código e na busca conjunta de financiamento para manter os programas vivos no longo prazo.</p>
 </div></div>
+<div class="hero-b">
+<p class="lede" data-reveal>Pesquisadores brasileiros estão desenvolvendo, muitas vezes sozinhos e pagando as próprias assinaturas, os instrumentos computacionais que a pesquisa do país usa todos os dias.</p>
+</div>
 <div class="stats" data-reveal>
 <div class="stat"><b><span data-count="11">11</span><i>.</i></b><span>pessoas na rede nesta etapa</span></div>
 <div class="stat"><b><span data-count="17">17</span><i>.</i></b><span>iniciativas reunidas com endereço público</span></div>
@@ -489,7 +498,7 @@ article:hover .shot img{transform:scale(1.03)}
 </section>
 </main>
 <footer><div class="w">
-<p><b>Liga Brasileira de Softwares Acadêmicos Abertos.</b> Página construída com as informações públicas de cada iniciativa e de cada pessoa, conferidas em dezembro de 2026.</p>
+<p><b>Liga Brasileira de Softwares Acadêmicos Abertos e Soberanos.</b> Página construída com as informações públicas de cada iniciativa e de cada pessoa, conferidas em dezembro de 2026.</p>
 <p>Marcas e capturas pertencem aos respectivos projetos e aparecem como publicadas nas páginas oficiais, com crédito nesta nota. Fotos das pessoas foram recolhidas de páginas públicas institucionais ou pessoais e são usadas com autorização registrada pela rede.</p>
 <p>Licenças são exibidas como declaradas por cada projeto, inclusive quando a licença é mista por parte do software ou quando nenhuma licença foi localizada na página da iniciativa.</p>
 </div></footer>

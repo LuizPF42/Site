@@ -257,6 +257,8 @@ article:hover .shot img{transform:scale(1.03)}
 .person .links a:hover{color:var(--red);border-color:var(--red-bright)}
 #participar-word{font-size:min(clamp(64px,13vw,190px),calc((min(100vw,1280px) - 2*var(--pad))/6.4));margin:34px 0 30px}
 .js .verbs.live{cursor:pointer}
+.js .verbs.live .rh span{color:#fff;font-weight:700}
+.js .verbs.live .rh span b{color:var(--red-bright);font-size:1.35em;line-height:1}
 .js .verbs.live .rh span{transition:color .3s}
 .js .verbs.live:hover .rh span{color:#fff}
 .js .verbs.live .verbs-in{padding-bottom:54px}
@@ -300,7 +302,7 @@ article:hover .shot img{transform:scale(1.03)}
 
 <section class="verbs" id="areas" aria-label="Seis áreas de método">
 <div class="w verbs-in">
-<div class="rh"><b>seis áreas de método</b><span>role ou clique para atravessar</span></div>
+<div class="rh"><b>seis áreas de método</b><span>clique em qualquer ponto do preto para avançar <b aria-hidden="true">→</b></span></div>
 <div class="stage"><div class="vpane on">
 <div class="word big" style="--fit:calc((min(100vw,1280px) - 2 * var(--pad)) / 2.32)" aria-hidden="true"><span class="ch"><span style="--i:0">l</span></span><span class="ch"><span style="--i:1">e</span></span><span class="ch"><span style="--i:2">r</span></span><span class="ch dot"><span style="--i:3">.</span></span></div>
 <div class="vpane-b"><p class="area-name"><span class="num">01</span> · Leitura e análise de textos · 4 iniciativas</p><p>Ferramentas que leem corpora, conversas e documentos para devolver temas, classes, redes e estatísticas que o pesquisador confere no material original.</p><ul class="names"><li><a href="#iatexto">IATexto</a></li><li><a href="#labiia-lex">Labiia Lex</a></li><li><a href="#corpus-para-iramuteq">Corpus para IRaMuTeQ</a></li><li><a href="#qualichat">Qualichat</a></li></ul></div>
@@ -531,7 +533,9 @@ if(sec&&!rm){
   cur=n;
   if(focusIdx>=0){var nl=newP.querySelectorAll('a');var target=nl[Math.min(focusIdx,nl.length-1)];if(target)target.focus({preventScroll:true});}
  }
+ var travado=false;
  function onScroll(){
+  if(travado)return;
   var r=sec.getBoundingClientRect(),span=r.height-window.innerHeight;
   var p=Math.min(.9999,Math.max(0,-r.top/Math.max(1,span)));
   setPane(Math.floor(p*6));
@@ -539,15 +543,22 @@ if(sec&&!rm){
  function goTo(n){
   setPane(n);
   var span=sec.offsetHeight-window.innerHeight;
-  var y=sec.offsetTop+span*(n/6)+2;
-  window.scrollTo({top:y,behavior:'smooth'});
+  var y=sec.offsetTop+span*((n+0.5)/6);
+  travado=true;
+  window.scrollTo(0,y);
+  setTimeout(function(){travado=false;onScroll();},80);
  }
  ticks.forEach(function(t){t.addEventListener('click',function(){goTo(+t.dataset.area);});});
- sec.addEventListener('click',function(e){
-  if(e.target.closest('a,button'))return;
+ // clique em qualquer ponto visivel do preto, cantos laterais incluidos,
+ // ouvido no documento em fase de captura para nenhuma camada interna barrar
+ document.addEventListener('click',function(e){
+  if(e.target.closest('a,button,header,nav,input,select,textarea'))return;
+  var r=sec.getBoundingClientRect();
+  var topo=Math.max(0,r.top),base=Math.min(window.innerHeight,r.bottom);
+  if(e.clientY<topo||e.clientY>base||r.bottom<=0||r.top>=window.innerHeight)return;
   if(cur<5)goTo(cur+1);
   else{var prox=document.getElementById('ferramentas');if(prox)prox.scrollIntoView({behavior:'smooth'});}
- });
+ },true);
  addEventListener('scroll',onScroll,{passive:true});
  addEventListener('resize',onScroll);
  onScroll();
